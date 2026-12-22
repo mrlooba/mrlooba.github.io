@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <!--
   mrlooba.github.io — Personal Space (Kevin Ilhamsyah)
   Built by Hamster Kaget x Gemini AI
@@ -11,26 +11,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#04060a" />
-    <meta
-      name="description"
-      content="Kevin Ilhamsyah — Personal space from Dumai, Indonesia. Small websites, bots, automation, fishing, aquascaping, and music."
-    />
+    <meta name="description" content="Kevin Ilhamsyah — Personal space from Dumai, Indonesia. Small websites, bots, automation, fishing, aquascaping, and music." />
     <meta property="og:title" content="Kevin Ilhamsyah — Personal Space" />
-    <meta
-      property="og:description"
-      content="Small websites, bots, automation, and personal notes from Dumai, Indonesia."
-    />
+    <meta property="og:description" content="Small websites, bots, automation, and personal notes from Dumai, Indonesia." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mrlooba.github.io/" />
     <meta property="og:image" content="https://mrlooba.github.io/kevin.jpg" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Kevin Ilhamsyah — Personal Space" />
-    <meta
-      name="twitter:description"
-      content="Small websites, bots, automation, and personal notes from Dumai, Indonesia."
-    />
+    <meta name="twitter:description" content="Small websites, bots, automation, and personal notes from Dumai, Indonesia." />
     <meta name="twitter:image" content="https://mrlooba.github.io/kevin.jpg" />
 
     <title>Kevin Ilhamsyah — Personal Space</title>
@@ -45,10 +36,7 @@
     <!-- Typography: Space Grotesk & IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
     <noscript>
       <style>
@@ -170,14 +158,22 @@
       body.gate-locked #cosmos-canvas {
         z-index: 10;
         cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
       }
 
       body.observe-mode #cosmos-canvas {
         cursor: grab;
+        touch-action: none;
       }
 
       body.observe-mode.is-dragging #cosmos-canvas {
         cursor: grabbing;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
       }
 
       /* Projected 3D->2D Dumai Target Lock HUD Overlay */
@@ -281,12 +277,7 @@
         inset: 0;
         z-index: 1;
         pointer-events: none;
-        background: radial-gradient(
-          circle at 50% 50%,
-          rgba(4, 6, 10, 0.04) 0%,
-          rgba(4, 6, 10, 0.34) 72%,
-          rgba(4, 6, 10, 0.68) 100%
-        );
+        background: radial-gradient(circle at 50% 50%, rgba(4, 6, 10, 0.04) 0%, rgba(4, 6, 10, 0.34) 72%, rgba(4, 6, 10, 0.68) 100%);
         opacity: 0;
         transition: opacity 700ms ease;
       }
@@ -310,7 +301,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        padding: 28px 20px 30px;
+        padding: calc(26px + env(safe-area-inset-top, 0px)) 18px calc(28px + env(safe-area-inset-bottom, 0px));
         pointer-events: none;
         transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1);
       }
@@ -339,7 +330,9 @@
         flex-direction: column;
         align-items: center;
         gap: 6px;
-        transition: opacity 380ms ease, transform 380ms ease;
+        transition:
+          opacity 380ms ease,
+          transform 380ms ease;
       }
 
       .gate-watermark {
@@ -380,7 +373,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease;
+        transition:
+          transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 320ms ease;
       }
 
       .galaxy-trigger:hover {
@@ -446,19 +441,16 @@
         width: 40px;
         height: 40px;
         border-radius: 50%;
-        background: radial-gradient(
-          circle,
-          rgba(255, 248, 228, 0.94) 0%,
-          rgba(230, 184, 115, 0.46) 58%,
-          rgba(230, 184, 115, 0.06) 100%
-        );
+        background: radial-gradient(circle, rgba(255, 248, 228, 0.94) 0%, rgba(230, 184, 115, 0.46) 58%, rgba(230, 184, 115, 0.06) 100%);
         border: 1px solid rgba(255, 244, 218, 0.78);
         box-shadow: 0 0 30px rgba(230, 184, 115, 0.6);
         display: flex;
         align-items: center;
         justify-content: center;
         color: #080b12;
-        transition: transform 220ms ease, box-shadow 220ms ease;
+        transition:
+          transform 220ms ease,
+          box-shadow 220ms ease;
       }
 
       .galaxy-trigger:hover .core-play-dot {
@@ -528,12 +520,15 @@
         -webkit-backdrop-filter: blur(14px);
         border: 1px solid var(--border-hairline);
         border-radius: 12px;
-        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        box-shadow:
+          0 24px 64px rgba(0, 0, 0, 0.65),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
         overflow: hidden;
         opacity: 0;
         transform: translateY(16px) scale(0.985);
         pointer-events: none;
-        transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+        transition:
+          opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
           transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
       }
 
@@ -552,8 +547,10 @@
       /* Observe Mode Controls + Unobtrusive Texture Attribution */
       .observe-bar {
         position: fixed;
-        bottom: 20px;
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
         left: 50%;
+        width: calc(100% - 28px);
+        max-width: 440px;
         transform: translateX(-50%) translateY(16px);
         z-index: 25;
         display: flex;
@@ -562,7 +559,9 @@
         gap: 8px;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 260ms ease, transform 260ms ease;
+        transition:
+          opacity 260ms ease,
+          transform 260ms ease;
       }
 
       body.observe-mode .observe-bar {
@@ -659,7 +658,10 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+        transition:
+          border-color 150ms ease,
+          color 150ms ease,
+          background-color 150ms ease;
       }
 
       .mini-util-btn:hover {
@@ -857,7 +859,9 @@
         height: 3px;
         border-radius: 1px;
         background-color: rgba(214, 226, 245, 0.22);
-        transition: height 160ms ease, background-color 160ms ease;
+        transition:
+          height 160ms ease,
+          background-color 160ms ease;
       }
 
       .audio-bay.is-playing .vu-bar {
@@ -927,7 +931,10 @@
         justify-content: center;
         gap: 5px;
         cursor: pointer;
-        transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease;
+        transition:
+          background-color 140ms ease,
+          border-color 140ms ease,
+          transform 90ms ease;
       }
 
       .deck-key:hover {
@@ -968,11 +975,7 @@
         flex: 1;
         height: 4px;
         border-radius: 99px;
-        background: linear-gradient(
-          to right,
-          var(--star-gold) var(--seek-pct, 0%),
-          rgba(214, 226, 245, 0.16) var(--seek-pct, 0%)
-        );
+        background: linear-gradient(to right, var(--star-gold) var(--seek-pct, 0%), rgba(214, 226, 245, 0.16) var(--seek-pct, 0%));
         cursor: pointer;
       }
 
@@ -1017,7 +1020,9 @@
       .yt-monitor-slot {
         position: relative;
         height: 0;
-        transition: height 240ms cubic-bezier(0.22, 1, 0.36, 1), margin-top 240ms ease;
+        transition:
+          height 240ms cubic-bezier(0.22, 1, 0.36, 1),
+          margin-top 240ms ease;
       }
 
       .yt-monitor-slot.is-open {
@@ -1085,7 +1090,10 @@
         font-weight: 500;
         cursor: pointer;
         white-space: nowrap;
-        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+        transition:
+          background-color 150ms ease,
+          color 150ms ease,
+          border-color 150ms ease;
       }
 
       .tab-switch:hover {
@@ -1157,7 +1165,10 @@
         font-weight: 600;
         text-decoration: none;
         cursor: pointer;
-        transition: background-color 150ms ease, border-color 150ms ease, transform 90ms ease;
+        transition:
+          background-color 150ms ease,
+          border-color 150ms ease,
+          transform 90ms ease;
       }
 
       .space-btn:active {
@@ -1203,7 +1214,10 @@
         border-radius: 8px;
         text-decoration: none;
         color: inherit;
-        transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
+        transition:
+          border-color 150ms ease,
+          background-color 150ms ease,
+          transform 120ms ease;
       }
 
       a.list-row:hover {
@@ -1307,7 +1321,9 @@
         font-size: 12px;
         font-weight: 500;
         text-decoration: none;
-        transition: border-color 150ms ease, background-color 150ms ease;
+        transition:
+          border-color 150ms ease,
+          background-color 150ms ease;
       }
 
       .social-pill:hover {
@@ -1315,23 +1331,64 @@
         background-color: var(--star-gold-soft);
       }
 
+      @media (pointer: coarse) {
+        .scrubber-range {
+          height: 6px;
+        }
+        .scrubber-range::-webkit-slider-thumb {
+          width: 16px;
+          height: 16px;
+        }
+        .scrubber-range::-moz-range-thumb {
+          width: 16px;
+          height: 16px;
+        }
+      }
+
       @media (max-width: 520px) {
         body {
-          padding: 14px 12px;
+          padding: calc(14px + env(safe-area-inset-top, 0px)) 12px calc(18px + env(safe-area-inset-bottom, 0px));
           align-items: flex-start;
+        }
+
+        .galaxy-trigger {
+          width: 148px;
+          height: 148px;
+        }
+
+        .gate-sub {
+          font-size: 10px;
+          letter-spacing: 0.1em;
+        }
+
+        .gate-telemetry {
+          font-size: 10.5px;
+          letter-spacing: 0.08em;
         }
 
         .shell-topbar {
           padding: 9px 14px;
+          gap: 6px;
+        }
+
+        .coord-pill {
+          font-size: 10px;
+          gap: 5px;
         }
 
         .clock-readout {
           display: none;
         }
 
+        .mini-util-btn {
+          height: 28px;
+          padding: 0 9px;
+          font-size: 10px;
+        }
+
         .profile-header {
           padding: 16px 14px;
-          gap: 14px;
+          gap: 13px;
         }
 
         .avatar-orbit {
@@ -1341,6 +1398,11 @@
 
         .profile-name {
           font-size: 19px;
+        }
+
+        .profile-meta {
+          gap: 10px;
+          font-size: 12px;
         }
 
         .audio-bay {
@@ -1363,24 +1425,82 @@
 
         .deck-controls .deck-key {
           flex: 1;
+          height: 38px;
+        }
+
+        .yt-monitor-slot.is-open {
+          height: auto;
+          aspect-ratio: 16 / 9;
+          max-height: 190px;
+        }
+
+        .yt-monitor-slot.is-open .yt-monitor-frame {
+          width: 100%;
+          height: 100%;
         }
 
         .tab-bay {
-          padding: 9px 14px;
+          padding: 8px 10px;
+          gap: 5px;
+          overflow-x: visible;
+        }
+
+        .tab-switch {
+          flex: 1;
+          justify-content: center;
+          height: 38px;
+          padding: 0 8px;
+          font-size: 12.5px;
+          gap: 5px;
         }
 
         .tab-panel {
           padding: 16px 14px;
         }
 
+        .bio-text {
+          font-size: 14px;
+          line-height: 1.68;
+        }
+
+        .action-row {
+          gap: 8px;
+        }
+
+        .space-btn {
+          flex: 1;
+          height: 42px;
+          font-size: 13px;
+        }
+
+        .list-row {
+          padding: 12px;
+        }
+
         .shell-footer {
           padding: 12px 14px;
         }
 
+        .social-pill {
+          height: 34px;
+        }
+
+        /* Center Dumai HUD callout below crosshair on mobile so it never clips horizontally */
         .hud-callout {
-          left: 26px;
-          top: -36px;
-          padding: 4px 8px;
+          left: 50%;
+          top: 52px;
+          transform: translateX(-50%);
+          padding: 5px 10px;
+          text-align: center;
+        }
+
+        .hud-callout::before {
+          right: auto;
+          left: 50%;
+          top: -10px;
+          width: 1px;
+          height: 10px;
+          transform: translateX(-50%);
         }
       }
 
@@ -1449,9 +1569,7 @@
         </svg>
         <span>SHOW PROFILE</span>
       </button>
-      <div class="observe-hint mono">
-        Drag to orbit · Scroll to zoom · Imagery: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a>, ESO &amp; Esri
-      </div>
+      <div class="observe-hint mono">Drag to orbit · Pinch or scroll to zoom · Imagery: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a>, ESO &amp; Esri</div>
     </div>
 
     <!-- ===================================================================
@@ -1602,9 +1720,7 @@
           <span id="time-readout" class="time-counter mono">00:00 / --:--</span>
         </div>
 
-        <a id="yt-fallback-link" class="deck-fallback-link mono" href="https://www.youtube.com/watch?v=AI3gfkU5Ajk" target="_blank" rel="noopener noreferrer">
-          Stream blocked by browser/network — open on YouTube ↗
-        </a>
+        <a id="yt-fallback-link" class="deck-fallback-link mono" href="https://www.youtube.com/watch?v=AI3gfkU5Ajk" target="_blank" rel="noopener noreferrer"> Stream blocked by browser/network — open on YouTube ↗ </a>
 
         <div id="yt-monitor-slot" class="yt-monitor-slot">
           <div class="yt-monitor-frame">
@@ -1913,12 +2029,18 @@
       // =====================================================================
       // 2. THREE.JS 3D WEBGL COSMOS (REAL ESO GALAXY + NASA SOLAR SYSTEM)
       // =====================================================================
+      const isCompactDevice = window.matchMedia('(max-width: 768px)').matches || (navigator.maxTouchPoints > 1 && window.innerWidth <= 900);
+      function getTargetDpr() {
+        const cap = window.innerWidth <= 768 ? 1.5 : 2;
+        return Math.min(window.devicePixelRatio || 1, cap);
+      }
+
       const renderer = new THREE.WebGLRenderer({
         canvas,
-        antialias: true,
+        antialias: !isCompactDevice,
         powerPreference: 'high-performance',
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(getTargetDpr());
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1928,7 +2050,25 @@
       scene.background = new THREE.Color(0x04060a);
 
       const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 1000);
-      camera.position.set(0, 12, 52);
+      let galaxyCamZ = 50;
+      let defaultSolarDist = 52;
+      function updateCameraProjection() {
+        const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+        camera.aspect = aspect;
+        if (aspect < 1) {
+          // Portrait mobile framing: widen vertical FOV & pull back so full Spiral Galaxy & Solar orbits stay visible
+          camera.fov = THREE.MathUtils.clamp(48 / Math.pow(aspect, 0.36), 54, 68);
+          galaxyCamZ = THREE.MathUtils.clamp(50 / Math.pow(aspect, 0.42), 56, 74);
+          defaultSolarDist = THREE.MathUtils.clamp(52 / Math.pow(aspect, 0.36), 58, 74);
+        } else {
+          camera.fov = 48;
+          galaxyCamZ = 50;
+          defaultSolarDist = 52;
+        }
+        camera.updateProjectionMatrix();
+      }
+      updateCameraProjection();
+      camera.position.set(0, 12, galaxyCamZ);
 
       const texLoader = new THREE.TextureLoader();
       function loadColorTex(path) {
@@ -1987,10 +2127,12 @@
       // GPU-Animated Twinkling & Sparkling 3D Starfield (3,400 stars + 4-point glint hero stars)
       const starUniforms = {
         uTime: { value: 0 },
-        uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+        uPixelRatio: { value: getTargetDpr() },
       };
       {
-        const count = 3400;
+        const count = isCompactDevice ? 2200 : 3400;
+        const heroCount = isCompactDevice ? 130 : 180;
+        const sizeBoost = isCompactDevice ? 1.22 : 1.0;
         const pos = new Float32Array(count * 3);
         const col = new Float32Array(count * 3);
         const sizes = new Float32Array(count);
@@ -2004,7 +2146,7 @@
         const cWhite = new THREE.Color(0xf4f7fc);
 
         for (let i = 0; i < count; i++) {
-          const isHero = i < 180;
+          const isHero = i < heroCount;
           const r = isHero ? 110 + rand() * 210 : 120 + rand() * 270;
           const u = rand() * 2 - 1;
           const phi = rand() * Math.PI * 2;
@@ -2019,7 +2161,7 @@
           col[i * 3 + 1] = c.g;
           col[i * 3 + 2] = c.b;
 
-          sizes[i] = isHero ? 11.0 + rand() * 11.0 : 2.2 + Math.pow(rand(), 1.8) * 5.2;
+          sizes[i] = (isHero ? 11.0 + rand() * 11.0 : 2.2 + Math.pow(rand(), 1.8) * 5.2) * sizeBoost;
           phases[i] = rand() * Math.PI * 2;
           speeds[i] = isHero ? 1.8 + rand() * 3.4 : 1.1 + rand() * 2.8;
           sparkles[i] = isHero ? 1.0 : 0.0;
@@ -2117,7 +2259,7 @@
       galaxyGroup.add(galaxyCoreSprite);
 
       // 3D volumetric spiral stars floating slightly above/below disk for real depth during dive
-      const galStarCount = 1400;
+      const galStarCount = isCompactDevice ? 900 : 1400;
       const galPos = new Float32Array(galStarCount * 3);
       const galCol = new Float32Array(galStarCount * 3);
       const cGold = new THREE.Color(0xffe2ae);
@@ -2193,10 +2335,7 @@
       scene.add(earthInspectLight);
 
       // Sun Mesh + Corona Sprites
-      const sunMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(3.45, 48, 48),
-        new THREE.MeshBasicMaterial({ map: loadColorTex('assets/textures/sun.jpg') })
-      );
+      const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(3.45, 48, 48), new THREE.MeshBasicMaterial({ map: loadColorTex('assets/textures/sun.jpg') }));
       solarGroup.add(sunMesh);
 
       const sunCoronaInner = new THREE.Sprite(
@@ -2206,7 +2345,7 @@
           opacity: 0.92,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
-        })
+        }),
       );
       sunCoronaInner.scale.set(15.5, 15.5, 1);
       solarGroup.add(sunCoronaInner);
@@ -2219,7 +2358,7 @@
           opacity: 0.42,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
-        })
+        }),
       );
       sunCoronaOuter.scale.set(29, 29, 1);
       solarGroup.add(sunCoronaOuter);
@@ -2246,11 +2385,7 @@
       function latLonToVec3(latDeg, lonDeg, radius) {
         const phi = THREE.MathUtils.degToRad(90 - latDeg);
         const theta = THREE.MathUtils.degToRad(lonDeg + 180);
-        return new THREE.Vector3(
-          -radius * Math.sin(phi) * Math.cos(theta),
-          radius * Math.cos(phi),
-          radius * Math.sin(phi) * Math.sin(theta)
-        );
+        return new THREE.Vector3(-radius * Math.sin(phi) * Math.cos(theta), radius * Math.cos(phi), radius * Math.sin(phi) * Math.sin(theta));
       }
 
       // Planet definitions
@@ -2345,10 +2480,7 @@
 
           // 3D Surface Anchor pinned accurately to Dumai, Riau (1.667° N, 101.450° E)
           const dumaiLocal = latLonToVec3(DUMAI_LAT, DUMAI_LON, spec.r * 1.018);
-          dumaiMarker = new THREE.Mesh(
-            new THREE.SphereGeometry(0.022, 12, 12),
-            new THREE.MeshBasicMaterial({ color: 0x5eead4 })
-          );
+          dumaiMarker = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 12), new THREE.MeshBasicMaterial({ color: 0x5eead4 }));
           dumaiMarker.position.copy(dumaiLocal);
           mesh.add(dumaiMarker);
 
@@ -2359,7 +2491,7 @@
             new THREE.MeshStandardMaterial({
               map: loadColorTex('assets/textures/moon.jpg'),
               roughness: 0.92,
-            })
+            }),
           );
           moonMesh.position.set(2.35, 0.18, 0);
           moonPivot.add(moonMesh);
@@ -2398,7 +2530,7 @@
       // 3D Asteroid Belt between Mars (19.2) & Jupiter (28.8)
       const asteroidGroup = new THREE.Group();
       {
-        const count = 450;
+        const count = isCompactDevice ? 280 : 450;
         const pos = new Float32Array(count * 3);
         for (let i = 0; i < count; i++) {
           const r = 22.4 + rand() * 3.6;
@@ -2433,10 +2565,7 @@
       solarGroup.add(satOrbitGroup);
 
       const satelliteObj = new THREE.Group();
-      const satBody = new THREE.Mesh(
-        new THREE.BoxGeometry(0.44, 0.36, 0.44),
-        new THREE.MeshStandardMaterial({ color: 0xdca84e, metalness: 0.78, roughness: 0.28, emissive: 0x3a2608, emissiveIntensity: 0.35 })
-      );
+      const satBody = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.36, 0.44), new THREE.MeshStandardMaterial({ color: 0xdca84e, metalness: 0.78, roughness: 0.28, emissive: 0x3a2608, emissiveIntensity: 0.35 }));
       satelliteObj.add(satBody);
 
       const panelMat = new THREE.MeshStandardMaterial({
@@ -2452,10 +2581,7 @@
       rightWing.position.x = 0.84;
       satelliteObj.add(leftWing, rightWing);
 
-      const satDish = new THREE.Mesh(
-        new THREE.ConeGeometry(0.18, 0.14, 14, 1, true),
-        new THREE.MeshStandardMaterial({ color: 0xd8e0ec, metalness: 0.7, roughness: 0.3, side: THREE.DoubleSide })
-      );
+      const satDish = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.14, 14, 1, true), new THREE.MeshStandardMaterial({ color: 0xd8e0ec, metalness: 0.7, roughness: 0.3, side: THREE.DoubleSide }));
       satDish.position.set(0, 0.26, 0);
       satDish.rotation.x = Math.PI;
       satelliteObj.add(satDish);
@@ -2483,23 +2609,14 @@
       // Point craft nose along +Z so lookAt tangent aligns naturally
       rocketCraft.rotation.x = Math.PI / 2;
 
-      const rocketBody = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.2, 0.24, 1.18, 16),
-        new THREE.MeshStandardMaterial({ color: 0xeaf0f8, metalness: 0.45, roughness: 0.35, emissive: 0x1b2434, emissiveIntensity: 0.3 })
-      );
+      const rocketBody = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 1.18, 16), new THREE.MeshStandardMaterial({ color: 0xeaf0f8, metalness: 0.45, roughness: 0.35, emissive: 0x1b2434, emissiveIntensity: 0.3 }));
       rocketCraft.add(rocketBody);
 
-      const rocketNose = new THREE.Mesh(
-        new THREE.ConeGeometry(0.2, 0.46, 16),
-        new THREE.MeshStandardMaterial({ color: 0xd9602b, metalness: 0.35, roughness: 0.4, emissive: 0x3b1204, emissiveIntensity: 0.35 })
-      );
+      const rocketNose = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.46, 16), new THREE.MeshStandardMaterial({ color: 0xd9602b, metalness: 0.35, roughness: 0.4, emissive: 0x3b1204, emissiveIntensity: 0.35 }));
       rocketNose.position.y = 0.82;
       rocketCraft.add(rocketNose);
 
-      const rocketWindow = new THREE.Mesh(
-        new THREE.SphereGeometry(0.085, 12, 12),
-        new THREE.MeshBasicMaterial({ color: 0x7ab8f5 })
-      );
+      const rocketWindow = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), new THREE.MeshBasicMaterial({ color: 0x7ab8f5 }));
       rocketWindow.position.set(0, 0.26, 0.18);
       rocketCraft.add(rocketWindow);
 
@@ -2512,10 +2629,7 @@
         rocketCraft.add(fin);
       }
 
-      const rocketFlame = new THREE.Mesh(
-        new THREE.ConeGeometry(0.16, 0.65, 12),
-        new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false })
-      );
+      const rocketFlame = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.65, 12), new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false }));
       rocketFlame.rotation.x = Math.PI;
       rocketFlame.position.y = -0.92;
       rocketCraft.add(rocketFlame);
@@ -2527,7 +2641,7 @@
           opacity: 0.9,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
-        })
+        }),
       );
       rocketGlow.scale.set(1.45, 1.45, 1);
       rocketGlow.position.y = -0.82;
@@ -2542,15 +2656,9 @@
       solarGroup.add(ufoOrbitGroup);
 
       const ufoObj = new THREE.Group();
-      const saucerTop = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.42, 1.05, 0.22, 24),
-        new THREE.MeshStandardMaterial({ color: 0xb8c5d6, metalness: 0.82, roughness: 0.24, emissive: 0x162232, emissiveIntensity: 0.35 })
-      );
+      const saucerTop = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 1.05, 0.22, 24), new THREE.MeshStandardMaterial({ color: 0xb8c5d6, metalness: 0.82, roughness: 0.24, emissive: 0x162232, emissiveIntensity: 0.35 }));
       saucerTop.position.y = 0.08;
-      const saucerBottom = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.05, 0.48, 0.18, 24),
-        new THREE.MeshStandardMaterial({ color: 0x7d8ea3, metalness: 0.78, roughness: 0.3 })
-      );
+      const saucerBottom = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 0.48, 0.18, 24), new THREE.MeshStandardMaterial({ color: 0x7d8ea3, metalness: 0.78, roughness: 0.3 }));
       saucerBottom.position.y = -0.11;
       const ufoDome = new THREE.Mesh(
         new THREE.SphereGeometry(0.42, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.55),
@@ -2561,7 +2669,7 @@
           transparent: true,
           opacity: 0.82,
           roughness: 0.15,
-        })
+        }),
       );
       ufoDome.position.y = 0.14;
       ufoObj.add(saucerTop, saucerBottom, ufoDome);
@@ -2584,7 +2692,7 @@
           opacity: 0.55,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
-        })
+        }),
       );
       ufoGlow.scale.set(2.4, 2.4, 1);
       ufoGlow.position.y = -0.18;
@@ -2614,7 +2722,7 @@
             opacity: 0,
             blending: THREE.AdditiveBlending,
             depthWrite: false,
-          })
+          }),
         );
         headSprite.scale.set(1.5, 1.5, 1);
         solarGroup.add(trailLine, headSprite);
@@ -2639,11 +2747,7 @@
         const startY = 12 + (rand() - 0.5) * 26;
         m.pos.set(Math.cos(startAngle) * startR, startY, Math.sin(startAngle) * startR);
         // Aim tangentially/inward across the solar sky
-        const dir = new THREE.Vector3(
-          -Math.cos(startAngle) * (0.65 + rand() * 0.4) + (rand() - 0.5) * 0.8,
-          -(0.22 + rand() * 0.45),
-          -Math.sin(startAngle) * (0.65 + rand() * 0.4) + (rand() - 0.5) * 0.8
-        ).normalize();
+        const dir = new THREE.Vector3(-Math.cos(startAngle) * (0.65 + rand() * 0.4) + (rand() - 0.5) * 0.8, -(0.22 + rand() * 0.45), -Math.sin(startAngle) * (0.65 + rand() * 0.4) + (rand() - 0.5) * 0.8).normalize();
         const speed = 34 + rand() * 20;
         m.vel.copy(dir).multiplyScalar(speed);
         m.life = 0;
@@ -2676,7 +2780,7 @@
       let satH = 0;
 
       function resizeSatCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = getTargetDpr();
         satW = window.innerWidth;
         satH = window.innerHeight;
         satCanvas.width = Math.floor(satW * dpr);
@@ -2728,14 +2832,7 @@
         satCtx.globalAlpha = 1;
 
         // Cinematic satellite optical vignette
-        const vig = satCtx.createRadialGradient(
-          cx,
-          cy,
-          Math.min(satW, satH) * 0.22,
-          cx,
-          cy,
-          Math.max(satW, satH) * 0.72
-        );
+        const vig = satCtx.createRadialGradient(cx, cy, Math.min(satW, satH) * 0.22, cx, cy, Math.max(satW, satH) * 0.72);
         vig.addColorStop(0, 'rgba(4, 8, 16, 0)');
         vig.addColorStop(0.75, 'rgba(4, 8, 16, 0.28)');
         vig.addColorStop(1, 'rgba(4, 6, 10, 0.76)');
@@ -2744,14 +2841,7 @@
 
         // Soft stratospheric cloud-pierce rush during 3D Earth -> Satellite handoff
         if (cloudMist > 0.01) {
-          const cloudGrad = satCtx.createRadialGradient(
-            cx,
-            cy,
-            Math.min(satW, satH) * 0.06,
-            cx,
-            cy,
-            Math.max(satW, satH) * 0.78
-          );
+          const cloudGrad = satCtx.createRadialGradient(cx, cy, Math.min(satW, satH) * 0.06, cx, cy, Math.max(satW, satH) * 0.78);
           cloudGrad.addColorStop(0, `rgba(232, 243, 255, ${(cloudMist * 0.42).toFixed(3)})`);
           cloudGrad.addColorStop(0.55, `rgba(216, 234, 252, ${(cloudMist * 0.55).toFixed(3)})`);
           cloudGrad.addColorStop(1, `rgba(180, 212, 246, ${(cloudMist * 0.18).toFixed(3)})`);
@@ -2765,18 +2855,23 @@
       let smoothMouseX = 0;
       let smoothMouseY = 0;
 
-      // Drag-to-orbit angles in SOLAR observe mode
+      // Drag-to-orbit & pinch-to-zoom state in SOLAR observe mode
       let orbitYaw = 0.25;
       let orbitPitch = 0.44;
-      let orbitDist = 52;
+      let orbitDist = defaultSolarDist;
       let isDragging = false;
       let dragLastX = 0;
       let dragLastY = 0;
+      let pinchStartDist = 0;
+      let pinchStartOrbit = defaultSolarDist;
 
       window.addEventListener('resize', () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
+        const prevDefault = defaultSolarDist;
+        const dpr = getTargetDpr();
+        updateCameraProjection();
+        if (Math.abs(orbitDist - prevDefault) < 2) {
+          orbitDist = defaultSolarDist;
+        }
         renderer.setPixelRatio(dpr);
         renderer.setSize(window.innerWidth, window.innerHeight);
         starUniforms.uPixelRatio.value = dpr;
@@ -2786,18 +2881,20 @@
       window.addEventListener(
         'pointermove',
         (e) => {
-          mouseX = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
-          mouseY = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
-          if (isDragging && document.body.classList.contains('observe-mode')) {
+          if (e.pointerType !== 'touch') {
+            mouseX = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+            mouseY = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+          }
+          if (isDragging && pinchStartDist === 0 && document.body.classList.contains('observe-mode')) {
             const dx = e.clientX - dragLastX;
             const dy = e.clientY - dragLastY;
             dragLastX = e.clientX;
             dragLastY = e.clientY;
-            orbitYaw -= dx * 0.006;
-            orbitPitch = THREE.MathUtils.clamp(orbitPitch + dy * 0.005, 0.12, 1.32);
+            orbitYaw -= dx * 0.0065;
+            orbitPitch = THREE.MathUtils.clamp(orbitPitch + dy * 0.0055, 0.12, 1.32);
           }
         },
-        { passive: true }
+        { passive: true },
       );
 
       canvas.addEventListener('pointerdown', (e) => {
@@ -2814,14 +2911,54 @@
         document.body.classList.remove('is-dragging');
       });
 
+      // 2-Finger Pinch-to-Zoom for Mobile Touchscreens in SOLAR Observe Mode
+      function getTouchDistance(touches) {
+        return Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
+      }
+
+      canvas.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length === 2 && document.body.classList.contains('observe-mode') && sceneMode === 'solar') {
+            isDragging = false;
+            pinchStartDist = getTouchDistance(e.touches);
+            pinchStartOrbit = orbitDist;
+          }
+        },
+        { passive: true },
+      );
+
+      canvas.addEventListener(
+        'touchmove',
+        (e) => {
+          if (e.touches.length === 2 && pinchStartDist > 0 && document.body.classList.contains('observe-mode') && sceneMode === 'solar') {
+            e.preventDefault();
+            const curDist = getTouchDistance(e.touches);
+            const ratio = pinchStartDist / Math.max(curDist, 10);
+            orbitDist = THREE.MathUtils.clamp(pinchStartOrbit * ratio, 20, 95);
+          }
+        },
+        { passive: false },
+      );
+
+      canvas.addEventListener(
+        'touchend',
+        (e) => {
+          if (e.touches.length < 2) {
+            pinchStartDist = 0;
+          }
+        },
+        { passive: true },
+      );
+
       canvas.addEventListener(
         'wheel',
         (e) => {
           if (document.body.classList.contains('observe-mode') && sceneMode === 'solar') {
-            orbitDist = THREE.MathUtils.clamp(orbitDist + e.deltaY * 0.03, 22, 85);
+            orbitDist = THREE.MathUtils.clamp(orbitDist + e.deltaY * 0.03, 20, 95);
           }
         },
-        { passive: true }
+        { passive: true },
       );
 
       function clamp01(v) {
@@ -2852,11 +2989,7 @@
         for (let i = 0; i < planetObjs.length; i++) {
           const obj = planetObjs[i];
           obj.angle += dt * obj.spec.speed * orbitSpeedMul;
-          obj.pivot.position.set(
-            Math.cos(obj.angle) * obj.spec.orbit,
-            0,
-            Math.sin(obj.angle) * obj.spec.orbit
-          );
+          obj.pivot.position.set(Math.cos(obj.angle) * obj.spec.orbit, 0, Math.sin(obj.angle) * obj.spec.orbit);
           if (!obj.spec.isEarth || sceneMode === 'solar') {
             obj.mesh.rotation.y += dt * obj.spec.spin;
           }
@@ -2882,11 +3015,7 @@
 
         ufoAngle -= dt * 0.19 * orbitSpeedMul;
         const uRad = 32.5;
-        ufoObj.position.set(
-          Math.cos(ufoAngle) * uRad,
-          Math.sin(simTime * 1.7) * 1.45,
-          Math.sin(ufoAngle) * uRad
-        );
+        ufoObj.position.set(Math.cos(ufoAngle) * uRad, Math.sin(simTime * 1.7) * 1.45, Math.sin(ufoAngle) * uRad);
         ufoRimLights.rotation.y += dt * 2.4;
         ufoObj.rotation.z = Math.sin(simTime * 1.3) * 0.14;
         ufoGlow.material.opacity = 0.42 + 0.22 * Math.sin(simTime * 3.2);
@@ -2993,7 +3122,7 @@
           renderSatelliteDive(7, 0, 0);
           setDumaiHud(0);
 
-          camera.position.set(smoothMouseX * 4.5, 11 - smoothMouseY * 3.5, 50);
+          camera.position.set(smoothMouseX * 4.5, 11 - smoothMouseY * 3.5, galaxyCamZ);
           camera.lookAt(0, 0, 0);
         } else if (sceneMode === 'zoom') {
           const p = clamp01((now - zoomStartMs) / ZOOM_DURATION_MS);
@@ -3022,7 +3151,7 @@
 
           if (!showSolar) {
             const t1 = clamp01(p / 0.17);
-            camera.position.set(0, 11 * (1 - t1), 50 - easeInExpo(t1) * 42);
+            camera.position.set(0, 11 * (1 - t1), galaxyCamZ - easeInExpo(t1) * (galaxyCamZ - 8));
             camera.lookAt(0, 0, 0);
             earthInspectLight.intensity = 0;
             renderSatelliteDive(7, 0, 0);
@@ -3037,18 +3166,15 @@
             dumaiMarker.getWorldPosition(tmpDumaiWorld);
             tmpNormal.copy(tmpDumaiWorld).sub(tmpEarthPos).normalize();
 
-            const entryCamPos = new THREE.Vector3(0, 32, 74);
+            const entryCamPos = new THREE.Vector3(0, 32, defaultSolarDist + 22);
+            const earthDist = window.innerHeight > window.innerWidth ? 2.15 : 1.85;
             // Swoop very close to Blue Marble Earth right above Sumatra/Dumai before cloud breach
             const closeEarthPos = tmpEarthPos
               .clone()
-              .addScaledVector(tmpNormal, 1.85)
+              .addScaledVector(tmpNormal, earthDist)
               .add(new THREE.Vector3(0, 0.04, 0));
 
-            solarVantage.set(
-              Math.sin(orbitYaw) * Math.cos(orbitPitch) * orbitDist,
-              Math.sin(orbitPitch) * orbitDist,
-              Math.cos(orbitYaw) * Math.cos(orbitPitch) * orbitDist
-            );
+            solarVantage.set(Math.sin(orbitYaw) * Math.cos(orbitPitch) * orbitDist, Math.sin(orbitPitch) * orbitDist, Math.cos(orbitYaw) * Math.cos(orbitPitch) * orbitDist);
 
             if (p < 0.52) {
               // Phase 2 & 3: Plunge from Solar System straight into Sumatra on 3D NASA Blue Marble Earth
@@ -3121,14 +3247,7 @@
               const zNow = p < 0.82 ? 7.45 + smoothDive * 7.6 : 15.05 + clamp01((p - 0.82) / 0.08) * 0.25;
               const altKm = 1350 / Math.pow(2, zNow - 7);
               const altLabel = altKm >= 10 ? `${Math.round(altKm)} KM` : `${altKm.toFixed(1)} KM`;
-              const zone =
-                zNow < 9.5
-                  ? 'SUMATRA · STRAIT OF MALACCA'
-                  : zNow < 11.8
-                    ? 'RIAU COAST · RUPAT STRAIT'
-                    : zNow < 13.8
-                      ? 'DUMAI PORT & COASTLINE'
-                      : 'DUMAI CITY · 1.667°N 101.448°E';
+              const zone = zNow < 9.5 ? 'SUMATRA · STRAIT OF MALACCA' : zNow < 11.8 ? 'RIAU COAST · RUPAT STRAIT' : zNow < 13.8 ? 'DUMAI PORT & COASTLINE' : 'DUMAI CITY · 1.667°N 101.448°E';
               gateTelemetry.textContent = `ALT ${altLabel} · ${zone}`;
             } else {
               gateTelemetry.textContent = 'ARRIVED · DUMAI, RIAU';
@@ -3153,11 +3272,7 @@
           }
           const pYaw = orbitYaw + smoothMouseX * 0.12;
           const pPitch = THREE.MathUtils.clamp(orbitPitch + smoothMouseY * 0.06, 0.14, 1.3);
-          tmpCamTarget.set(
-            Math.sin(pYaw) * Math.cos(pPitch) * orbitDist,
-            Math.sin(pPitch) * orbitDist,
-            Math.cos(pYaw) * Math.cos(pPitch) * orbitDist
-          );
+          tmpCamTarget.set(Math.sin(pYaw) * Math.cos(pPitch) * orbitDist, Math.sin(pPitch) * orbitDist, Math.cos(pYaw) * Math.cos(pPitch) * orbitDist);
           camera.position.lerp(tmpCamTarget, 0.08);
           camera.lookAt(solarOrigin);
         }
